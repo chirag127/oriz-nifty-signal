@@ -51,8 +51,8 @@ flowchart LR
 - **Preset-backing math** — Graham defensive, Greenblatt Magic Formula rank,
   Piotroski F-score, after-tax/after-interest 1Y MTF net-return column.
 - **Keyless AI commentary** (best-effort, g4f) with a template fallback.
-- **git-as-DB** — daily JSON committed back to the repo; Cloudflare Pages rebuilds
-  on the data push. Telegram + ntfy notify on the daily run.
+- **git-as-DB** — daily JSON committed back to the repo; oriz.in/markets syncs and
+  redeploys it daily. Telegram + ntfy notify on the daily run.
 
 ## Tech stack
 
@@ -62,8 +62,9 @@ flowchart LR
 - **Web (`web/`):** [Astro 6](https://astro.build/) static shell + one
   [Preact](https://preactjs.com/) island, [TanStack Table + Virtual](https://tanstack.com/)
   for the virtualized screener grid.
-- **CI/CD:** GitHub Actions — `ci.yml` (pytest), `scrape.yml` (daily cron),
-  `deploy.yml`; hosted on Cloudflare Pages.
+- **CI/CD:** GitHub Actions — `ci.yml` (pytest + web build), `scrape.yml` (daily cron).
+  No Pages deploy: the data is served by [oriz.in/markets](https://oriz.in/markets/nifty-signal/)
+  (`chirag127/oriz-markets` syncs `data/*.json` daily).
 
 ## Repo structure
 
@@ -83,7 +84,7 @@ oriz-nifty-signal/
 ├─ data/                      # git-as-DB: latest.json, nifty_all_metrics.json(.gz), history/
 ├─ SCREENER-SPEC.md           # full data contract + methodology (source of truth)
 ├─ pyproject.toml             # deps + console_scripts
-└─ .github/workflows/         # ci.yml · scrape.yml · deploy.yml
+└─ .github/workflows/         # ci.yml · scrape.yml · notify-3h.yml
 ```
 
 ## Screenshots
