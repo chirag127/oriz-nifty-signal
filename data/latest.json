@@ -1,28 +1,17 @@
 {
-  "verdict": "HOLD-SIP-ONLY",
-  "verdict_score": 43.9,
-  "rationale": "Fully valued — SIP only, hold lumpsum for a better entry.",
-  "ts": "2026-12-02T04:17:33+00:00",
+  "verdict": "CAUTION",
+  "verdict_score": 39.0,
+  "rationale": "Rich valuations / greedy sentiment — SIP only, wait for a pullback.",
+  "ts": "2026-12-11T09:24:20+00:00",
   "indicators": [
-    {
-      "key": "nifty_pe",
-      "label": "Nifty 50 PE",
-      "value": 21.09,
-      "unit": "x",
-      "zone": "fair",
-      "score": 56.4,
-      "detail": "vs 21.87 5-yr median",
-      "source": "IndexPE",
-      "as_of": "December 2026"
-    },
     {
       "key": "nifty500_pe",
       "label": "Nifty 500 PE (breadth)",
-      "value": 22.66,
+      "value": 22.52,
       "unit": "x",
       "zone": "fair",
-      "score": 61.7,
-      "detail": "vs 23.51 5-yr median",
+      "score": 62.6,
+      "detail": "vs 23.49 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
     },
@@ -40,18 +29,18 @@
     {
       "key": "mmi",
       "label": "Market Mood (MMI)",
-      "value": 69.59,
+      "value": 61.27,
       "unit": "",
       "zone": "Greed",
-      "score": 30.4,
+      "score": 38.7,
       "detail": "contrarian: fear = buy, greed = caution",
       "source": "Tickertape MMI",
-      "as_of": "2026-12-02T04:15:00.874Z"
+      "as_of": "2026-12-11T09:24:00.592Z"
     },
     {
       "key": "midcap_pe",
       "label": "Nifty Midcap 100 PE",
-      "value": 28.17,
+      "value": 27.97,
       "unit": "x",
       "zone": "fair",
       "score": null,
@@ -62,108 +51,110 @@
     {
       "key": "smallcap_pe",
       "label": "Nifty Smallcap 100 PE",
-      "value": 35.32,
+      "value": 35.51,
       "unit": "x",
       "zone": "frothy",
       "score": null,
-      "detail": "vs 29.07 5-yr median",
+      "detail": "vs 29.09 5-yr median",
       "source": "IndexPE",
       "as_of": "December 2026"
     },
     {
       "key": "news_sentiment",
       "label": "News sentiment",
-      "value": 62.0,
+      "value": 60.0,
       "unit": "",
       "zone": "neutral",
       "score": 50.0,
-      "detail": "Headlines are tooling-focused with no clear catalyst; valuations moderate near 19x, warranting a neutral stance.",
+      "detail": "Nifty valuations near fair value; wait for clear directional triggers before fresh positioning.",
       "source": "kilo/ddgs",
       "as_of": ""
     }
   ],
-  "summary": "Mixed signals—fair large-cap valuations but greedy sentiment and frothy smallcaps argue against lumpsum; keep accumulating via SIP and reserve lumpsum for sharper dips.",
+  "summary": "For long-term investors, favor SIP-only over lumpsum amid elevated valuations and greedy sentiment.",
   "lowest_pe": [
     {
       "symbol": "PFC",
-      "pe": 4.21
+      "pe": 4.06
     },
     {
       "symbol": "HINDPETRO",
-      "pe": 4.53
-    },
-    {
-      "symbol": "IOC",
-      "pe": 4.7
+      "pe": 4.54
     },
     {
       "symbol": "RECLTD",
-      "pe": 4.84
+      "pe": 4.69
+    },
+    {
+      "symbol": "IOC",
+      "pe": 4.89
     },
     {
       "symbol": "BPCL",
-      "pe": 5.02
+      "pe": 4.91
     },
     {
       "symbol": "LICHSGFIN",
-      "pe": 5.99
-    },
-    {
-      "symbol": "CANBK",
-      "pe": 6.08
+      "pe": 5.65
     },
     {
       "symbol": "CHENNPETRO",
-      "pe": 6.18
+      "pe": 5.73
     },
     {
       "symbol": "GICRE",
-      "pe": 6.24
+      "pe": 6.08
+    },
+    {
+      "symbol": "CANBK",
+      "pe": 6.25
     },
     {
       "symbol": "ONGC",
-      "pe": 6.73
-    },
-    {
-      "symbol": "CENTRALBK",
-      "pe": 6.87
-    },
-    {
-      "symbol": "BANKINDIA",
-      "pe": 7.03
+      "pe": 6.67
     },
     {
       "symbol": "J&KBANK",
-      "pe": 7.15
+      "pe": 6.7
     },
     {
-      "symbol": "BANKBARODA",
-      "pe": 7.23
+      "symbol": "CENTRALBK",
+      "pe": 7.27
     },
     {
       "symbol": "CHAMBLFERT",
-      "pe": 7.45
-    },
-    {
-      "symbol": "GESHIP",
-      "pe": 7.64
+      "pe": 7.27
     },
     {
       "symbol": "HUDCO",
-      "pe": 7.76
+      "pe": 7.42
+    },
+    {
+      "symbol": "BANKINDIA",
+      "pe": 7.6
+    },
+    {
+      "symbol": "GESHIP",
+      "pe": 7.6
     },
     {
       "symbol": "COALINDIA",
-      "pe": 7.8
+      "pe": 7.65
+    },
+    {
+      "symbol": "BANKBARODA",
+      "pe": 7.68
     },
     {
       "symbol": "NMDC",
-      "pe": 8.06
+      "pe": 7.87
     },
     {
       "symbol": "UNIONBANK",
-      "pe": 8.48
+      "pe": 8.4
     }
   ],
-  "errors": []
+  "errors": [
+    "nifty_pe: indexpe: no PE found"
+  ]
 }
