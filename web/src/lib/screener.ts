@@ -159,9 +159,10 @@ export function loadMetrics(): Payload {
     const p = JSON.parse(raw);
     const stocks: StockRow[] = Array.isArray(p.stocks) ? p.stocks : [];
     if (!stocks.length) { cache = demoUniverse(); return cache; }
-    cache = { ...p, stocks };
-    return cache;
-  } catch { cache = demoUniverse(); return cache; }
+    const out: Payload = { ...p, stocks };
+    cache = out;
+    return out;
+  } catch { const d = demoUniverse(); cache = d; return d; }
 }
 
 export function isDemo(): boolean {
