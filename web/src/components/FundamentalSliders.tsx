@@ -1,3 +1,5 @@
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardAction } from '@chirag127/oriz-shell/ui/card';
 import type { Filter } from './FilterBuilder';
 import { METRICS, METRIC_GROUPS, type Metric, type Weights, DEFAULT_WEIGHTS, cloneWeights } from '../lib/scoring';
 
@@ -69,11 +71,12 @@ export function FundamentalSliders({ filters, setFilters, weights, setWeights, o
   const byGroup = (g: string) => METRICS.filter((m) => m.group === g && !m.key6);
 
   return (
-    <section className="panel sliders-panel">
-      <div className="phead">
-        <h2>Metrics — filter band + weight</h2>
-        <button className="mini" onClick={onClear}>clear</button>
-      </div>
+    <Card size="sm" className="mb-3.5">
+      <CardHeader>
+        <CardTitle className="font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase" role="heading" aria-level={2}>Metrics — filter band + weight</CardTitle>
+        <CardAction><Button variant="outline" size="xs" onClick={onClear}>clear</Button></CardAction>
+      </CardHeader>
+      <CardContent>
       <div className="scol-head">
         <span>metric</span><span>filter band</span><span>weight</span>
       </div>
@@ -90,7 +93,8 @@ export function FundamentalSliders({ filters, setFilters, weights, setWeights, o
         );
       })}
       <p className="note">Drag the <b>band</b> to filter (left at full = off, ignored). Drag the <b>weight</b> to set how much the metric drives the composite rank (0 = excluded). Default weights are value-heavy; presets re-tilt them.</p>
-    </section>
+      </CardContent>
+    </Card>
   );
 }
 

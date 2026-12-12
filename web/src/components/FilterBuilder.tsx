@@ -1,4 +1,9 @@
 import { useState } from 'react';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { Input } from '@chirag127/oriz-shell/ui/input';
+import { NativeSelect, NativeSelectOptGroup, NativeSelectOption } from '@chirag127/oriz-shell/ui/native-select';
 import type { StockRow } from '../lib/screener';
 import { COLS } from '../lib/scoring';
 
@@ -66,46 +71,50 @@ export function FilterBuilder({ filters, setFilters }: { filters: Filter[]; setF
   };
 
   return (
-    <section className="panel filter-panel">
-      <h2>Filter builder</h2>
-      <div className="fb-row">
-        <select value={field} onChange={(e) => setField((e.target as HTMLSelectElement).value)} aria-label="metric">
-          <optgroup label="Scores">
-            <option value="composite">Composite (live)</option>
-            <option value="aftertax_1y">After-tax 1Y</option>
-          </optgroup>
+    <Card size="sm">
+      <CardHeader>
+        <CardTitle className="font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase" role="heading" aria-level={2}>Filter builder</CardTitle>
+      </CardHeader>
+      <CardContent>
+      <div className="grid grid-cols-2 gap-2">
+        <NativeSelect className="col-span-2 w-full" value={field} onChange={(e) => setField(e.target.value)} aria-label="metric">
+          <NativeSelectOptGroup label="Scores">
+            <NativeSelectOption value="composite">Composite (live)</NativeSelectOption>
+            <NativeSelectOption value="aftertax_1y">After-tax 1Y</NativeSelectOption>
+          </NativeSelectOptGroup>
           {Object.entries(groupCols()).map(([g, cs]) => (
-            <optgroup label={g} key={g}>
-              {cs.map((c) => <option value={c.key} key={c.key}>{c.label}</option>)}
-            </optgroup>
+            <NativeSelectOptGroup label={g} key={g}>
+              {cs.map((c) => <NativeSelectOption value={c.key} key={c.key}>{c.label}</NativeSelectOption>)}
+            </NativeSelectOptGroup>
           ))}
-        </select>
-        <select value={op} onChange={(e) => setOp((e.target as HTMLSelectElement).value)} aria-label="operator">
-          {OPS.map(([v, l]) => <option value={v} key={v}>{l}</option>)}
-        </select>
-        <input type="number" step="any" value={a} placeholder="value" onChange={(e) => setA((e.target as HTMLInputElement).value)} aria-label="value" />
-        {op === 'between' && <input type="number" step="any" value={b} placeholder="to" onChange={(e) => setB((e.target as HTMLInputElement).value)} aria-label="upper" />}
-        <button className="btn add" onClick={add}>add</button>
+        </NativeSelect>
+        <NativeSelect className="w-full" value={op} onChange={(e) => setOp(e.target.value)} aria-label="operator">
+          {OPS.map(([v, l]) => <NativeSelectOption value={v} key={v}>{l}</NativeSelectOption>)}
+        </NativeSelect>
+        <Input type="number" step="any" value={a} placeholder="value" onChange={(e) => setA(e.target.value)} aria-label="value" />
+        {op === 'between' && <Input type="number" step="any" value={b} placeholder="to" onChange={(e) => setB(e.target.value)} aria-label="upper" />}
+        <Button className="col-span-2" onClick={add}>add</Button>
       </div>
 
-      <div className="quick">
-        <button className={'q' + (flagOn('mtf_eligible', true) ? ' on' : '')} onClick={() => toggleFlag('mtf_eligible', true)}>MTF-eligible</button>
-        <button className={'q' + (flagOn('quality_flag', true) ? ' on' : '')} onClick={() => toggleFlag('quality_flag', true)}>Quality</button>
-        <button className={'q' + (flagOn('n500', true) ? ' on' : '')} onClick={() => toggleFlag('n500', true)}>Nifty 500</button>
+      <div className="flex flex-wrap gap-1.5">
+        {([['mtf_eligible', 'MTF-eligible'], ['quality_flag', 'Quality'], ['n500', 'Nifty 500']] as const).map(([k, l]) => (
+          <Button key={k} size="xs" variant={flagOn(k, true) ? 'default' : 'outline'} aria-pressed={flagOn(k, true)} className="rounded-full" onClick={() => toggleFlag(k, true)}>{l}</Button>
+        ))}
       </div>
 
-      <div className="chips">
+      <div className="flex flex-wrap gap-1.5">
         {filters.map((f, i) => (
-          <span className="chip" key={i}>
+          <Badge variant="secondary" className="h-auto gap-1 py-0.5 pr-1 font-mono" key={i}>
             {f.kind === 'flag' ? `${label(f.field)} ${f.on ? '✓' : '✗'}`
               : f.kind === 'text' ? `sector: ${f.vals.join(', ')}`
               : `${label(f.field)} ${op2sym(f.op)} ${f.a}${f.op === 'between' ? '–' + (f.b ?? '') : ''}`}
-            <button className="chip-x" aria-label="remove" onClick={() => remove(i)}>×</button>
-          </span>
+            <Button variant="ghost" size="icon-xs" className="size-4" aria-label="remove" onClick={() => remove(i)}>×</Button>
+          </Badge>
         ))}
-        {!filters.length && <span className="chip-empty">no filters — whole universe</span>}
+        {!filters.length && <span className="font-mono text-[11px] text-muted-foreground">no filters — whole universe</span>}
       </div>
-    </section>
+      </CardContent>
+    </Card>
   );
 }
 

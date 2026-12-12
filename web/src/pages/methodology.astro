@@ -1,5 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Card, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
 import { PRESETS, METRICS, DEFAULT_WEIGHTS, type PresetGroup, type MetricGroup } from '../lib/scoring';
 
 const opSym = (o: string) => ({ '>=': '≥', '<=': '≤', '>': '>', '<': '<', between: '–' }[o] ?? o);
@@ -55,7 +57,7 @@ const piotroski = [
   </header>
 
   <div class="doc oriz-reading">
-    <nav class="toc panel">
+    <Card size="sm" className="mt-4"><CardContent><nav class="toc">
       <a href="#composite">The composite</a>
       <a href="#profiles">Presets, bands &amp; weights</a>
       <a href="#metrics">Every metric</a>
@@ -64,10 +66,9 @@ const piotroski = [
       <a href="#mtf">MTF 1-yr strategy</a>
       <a href="#tax">Tax rules</a>
       <a href="#disclaimer">Disclaimer</a>
-    </nav>
+    </nav></CardContent></Card>
 
-    <section id="composite" class="panel">
-      <h2>The composite — fundamentals ARE the score</h2>
+    <Card id="composite" size="sm" className="mb-4 "><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>The composite — fundamentals ARE the score</CardTitle></CardHeader><CardContent>
       <p>Screener.in shows metrics one at a time; it can’t rank the whole market by a single blended score. That blended score is the point of this site — and it is computed <b>directly from the raw fundamentals</b>, with no abstract sub-score layer in between.</p>
       <p><b>1 · Percentile each metric, in its GOOD direction.</b> Every metric is percentile-ranked 0–100 across the loaded universe. For “lower is better” metrics (PE, PB, PS, EV/EBITDA, P/FCF, PEG, D/E, pledge, beta, distance-below-52W-high) the percentile is flipped so <b>cheap/safe = high</b>. For “higher is better” metrics (ROE, ROCE, margins, growth, momentum, FCF-yield, upside, Piotroski, institutional stake) the percentile is used as-is.</p>
       <p><b>2 · Weighted percentile average.</b> The composite is the weighted mean of those percentiles, <b>renormalised over the metrics the stock actually has</b>:</p>
@@ -93,10 +94,9 @@ higher composite = higher return potential (0–100)</pre>
       <p>Each metric’s slider spans the <b>1st–99th data-percentile</b> of real values, so one outlier can’t stretch the scale. A band left at its full min–max applies <b>no filter</b> (it’s ignored) — only a moved band screens.</p>
       <h3>Live re-weighting</h3>
       <p>The whole universe ships as one JSON; the percentiles and the composite are computed <b>in your browser</b>, so dragging any weight re-ranks instantly with no refetch. The <b>heat gauge</b> in the rank column shows the 0–100 composite and the thin strip under it shows <b>which metrics drove the score</b>.</p>
-    </section>
+    </CardContent></Card>
 
-    <section id="profiles" class="panel">
-      <h2>Presets, bands &amp; weights</h2>
+    <Card id="profiles" size="sm" className="mb-4 "><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>Presets, bands &amp; weights</CardTitle></CardHeader><CardContent>
       <p>Three controls drive the screen, two-way synced:</p>
       <ul>
         <li><b>Metric weights = scoring.</b> Each metric’s weight sets <b>how much it drives the composite</b>. Weight 0 excludes it. Not a filter — nothing is dropped, the ranking just re-tilts.</li>
@@ -127,10 +127,9 @@ higher composite = higher return potential (0–100)</pre>
         <li><b>Best Return-Potential</b> (default) — MTF/F&amp;O-eligible, beta &lt; 1.2, ranked by <b>after-tax after-interest 1Y return</b> (1Y − 12% MTF interest − 12.5% LTCG on the gain).</li>
         <li><b>Quality-Value + turnaround</b> — quality (ROE &gt; 15 &amp; D/E &lt; 1) that is cheap and turning. The <b>turnaround condition is selectable</b>: default <em>6M momentum up</em> (r_6m &gt; 0 and below the 52W high), or <em>earnings turn</em> (EPS &amp; revenue growth positive), or <em>both</em>.</li>
       </ul>
-    </section>
+    </CardContent></Card>
 
-    <section id="metrics" class="panel">
-      <h2>Every metric — plain language</h2>
+    <Card id="metrics" size="sm" className="mb-4 "><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>Every metric — plain language</CardTitle></CardHeader><CardContent>
       <table class="mtable">
         <thead><tr><th>Metric</th><th>What it is</th><th>Why it matters</th><th>What cheap / good looks like</th></tr></thead>
         <tbody>
@@ -144,10 +143,9 @@ higher composite = higher return potential (0–100)</pre>
           ))}
         </tbody>
       </table>
-    </section>
+    </CardContent></Card>
 
-    <section id="piotroski" class="panel">
-      <h2>Piotroski F-score — 9 points</h2>
+    <Card id="piotroski" size="sm" className="mb-4 "><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>Piotroski F-score — 9 points</CardTitle></CardHeader><CardContent>
       <p>One point per test that passes, comparing this financial year to the last. It screens value-traps: a cheap stock with a rising F-score is improving; a cheap stock with a falling one is often cheap for a reason. A test whose data is missing is <b>skipped, never faked</b> — the row also reports how many of the 9 were computable.</p>
       <table class="mtable">
         <thead><tr><th>Group</th><th>Test</th><th>Passes when</th></tr></thead>
@@ -155,20 +153,18 @@ higher composite = higher return potential (0–100)</pre>
           {piotroski.map((r) => (<tr><td class="m">{r[0]}</td><td>{r[1]}</td><td>{r[2]}</td></tr>))}
         </tbody>
       </table>
-    </section>
+    </CardContent></Card>
 
-    <section id="value-quality" class="panel">
-      <h2>Value vs quality</h2>
+    <Card id="value-quality" size="sm" className="mb-4 "><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>Value vs quality</CardTitle></CardHeader><CardContent>
       <p><b>Value</b> is cheapness (the composite). <b>Quality</b> is business strength — ROE, ROCE, Piotroski, low debt. They’re kept separate on purpose:</p>
       <ul>
         <li>The primary rank is <b>pure value</b>, so genuinely cheap names surface even if unglamorous.</li>
         <li>A <b>Quality flag</b> (ROE&gt;15% &amp; ROCE&gt;15% &amp; Piotroski≥6 &amp; D/E&lt;1.5) marks the strong businesses.</li>
         <li>Cheap <b>and</b> quality = the sweet spot; cheap <b>without</b> quality = possible value-trap. The <b>Quality-Value</b> preset intersects both (value ≥70th pct, ROE&gt;15%, D/E&lt;1).</li>
       </ul>
-    </section>
+    </CardContent></Card>
 
-    <section id="mtf" class="panel">
-      <h2>The MTF 1-year buy-and-hold strategy</h2>
+    <Card id="mtf" size="sm" className="mb-4 "><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>The MTF 1-year buy-and-hold strategy</CardTitle></CardHeader><CardContent>
       <p><b>MTF</b> (Margin Trading Facility) lets you hold a leveraged long position and pay interest (~12%/yr assumed here) rather than square off intraday. This screener is tuned for buying quality-value on margin, <b>holding just over 12 months, then rebalancing annually</b>. Why the 12-month hold and annual churn:</p>
       <ul>
         <li><b>Tax</b> — a hold past 12 months converts the gain from STCG (20%) to LTCG (12.5%). The annual churn is deliberately LTCG-optimal.</li>
@@ -177,10 +173,9 @@ higher composite = higher return potential (0–100)</pre>
         <li><b>Value-trap risk</b> — cheap + weak fundamentals can stay cheap for years while interest accrues. The quality tilt + Piotroski guard against it.</li>
       </ul>
       <p>The <b>MTF Buy-Hold 1yr</b> preset (flagship) restricts to MTF-eligible, β ≤ 1.2 names and ranks by <b>after-tax, after-interest 1Y return</b> — not gross return.</p>
-    </section>
+    </CardContent></Card>
 
-    <section id="tax" class="panel tax">
-      <h2>Tax rules (India equity) — lowest-tax by design</h2>
+    <Card id="tax" size="sm" className="mb-4 tax"><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>Tax rules (India equity) — lowest-tax by design</CardTitle></CardHeader><CardContent>
       <p>This strategy targets the <b>lowest tax drag</b>. The rules baked into the after-tax column and the presets:</p>
       <ul>
         <li><b>LTCG vs STCG</b> — hold &gt;12 months → long-term capital gains at <b>12.5%</b>. Sell inside 12 months → short-term at <b>20%</b>. Holding past a year nearly halves the tax; the annual churn is timed for it.</li>
@@ -191,12 +186,11 @@ higher composite = higher return potential (0–100)</pre>
         <li><b>Tax-loss harvesting</b> — before the annual churn, book losers to offset the winners’ gains and cut the net taxable amount.</li>
       </ul>
       <p class="taxnote">Rates reflect the current India LTCG/STCG regime for listed equity. Verify against the latest Finance Act and your own situation before acting.</p>
-    </section>
+    </CardContent></Card>
 
-    <section id="disclaimer" class="panel disc">
-      <h2>Disclaimer</h2>
+    <Card id="disclaimer" size="sm" className="mb-4 disc"><CardHeader><CardTitle className="text-xl font-bold" role="heading" aria-level={2}>Disclaimer</CardTitle></CardHeader><CardContent>
       <p><b>Not investment or tax advice.</b> This is an educational screen, not a recommendation. Low multiples don’t make a stock cheap in reality; a high composite is a starting point for research, not a buy signal. PSUs are cyclical and policy-exposed — they dominate low-PE screens for reasons that don’t always reverse. Leverage (MTF) can lose more than your capital. Data is best-effort from keyless public sources and can be stale, partial, or wrong. Do your own research; consult a registered adviser and a tax professional.</p>
-    </section>
+    </CardContent></Card>
   </div>
 
 </Base>

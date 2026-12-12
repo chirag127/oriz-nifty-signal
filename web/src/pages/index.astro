@@ -2,9 +2,19 @@
 import Base from '../layouts/Base.astro';
 import { loadMetrics } from '../lib/screener';
 import { PROFILES } from '../lib/scoring';
+import { buttonVariants } from '@chirag127/oriz-shell/ui/button';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
 
 const data = loadMetrics();
 const count = (data.count ?? data.stocks.length).toLocaleString('en-IN');
+const cards = [
+  { k: '01', t: 'Fundamentals are the score', d: 'Screener.in shows metrics one at a time. Here every stock gets one composite, a weighted percentile average of its raw fundamentals, shown as a heat gauge and not a bare number.' },
+  { k: '02', t: 'Per-metric band and weight', d: 'Each of about 28 metrics has a filter band and a weight dial. The band screens; the weight sets how much it drives the rank. Presets re-tilt both, and the ranking recomputes live in your browser.', presets: true },
+  { k: '03', t: 'Tuned for MTF buy and hold', d: 'An after-tax, after-interest 1-year column subtracts about 12% MTF interest and 12.5% LTCG, so you see the leveraged, taxed return and not the gross one. Full tax logic on the methodology page.' },
+  { k: 'Tools', t: 'Filter builder', d: 'Any metric, sector, MTF-eligible, Nifty 500.' },
+  { k: 'Tools', t: 'Watchlist and compare', d: 'Star up to 8 stocks and compare them side by side.' },
+  { k: 'Tools', t: 'Sector view, CSV, share URL', d: 'Medians and the strongest name per sector. Export the whole screen or share it by link.' },
+];
 ---
 
 <Base active="signal">
@@ -13,44 +23,29 @@ const count = (data.count ?? data.stocks.length).toLocaleString('en-IN');
     <p class="sub">A backend-free screener over <b>{count}</b> listed Indian stocks. One composite is a <b>weighted percentile average of the fundamentals themselves</b>. Pick a scan, set each metric's filter band and weight, share the exact screen by URL.</p>
   </div>
   <div class="mt-4 flex flex-wrap gap-3">
-    <a href="/screener/" class="inline-flex h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">Open the screener</a>
-    <a href="/methodology/" class="inline-flex h-11 items-center rounded-md border px-5 font-medium hover:bg-muted">How it works</a>
+    <a href="/screener/" class={buttonVariants({ size: 'lg' })}>Open the screener</a>
+    <a href="/methodology/" class={buttonVariants({ size: 'lg', variant: 'outline' })}>How it works</a>
   </div>
 
   <ul class="mt-8 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
-    <li class="rounded-lg border bg-card p-4">
-      <p class="text-sm text-muted-foreground">01</p>
-      <h2 class="mt-1 text-lg font-semibold">Fundamentals are the score</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Screener.in shows metrics one at a time. Here every stock gets one composite, a weighted percentile average of its raw fundamentals, shown as a heat gauge and not a bare number.</p>
-    </li>
-    <li class="rounded-lg border bg-card p-4">
-      <p class="text-sm text-muted-foreground">02</p>
-      <h2 class="mt-1 text-lg font-semibold">Per-metric band and weight</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Each of about 28 metrics has a filter band and a weight dial. The band screens; the weight sets how much it drives the rank. Presets re-tilt both, and the ranking recomputes live in your browser.</p>
-      <ul class="mt-3 grid gap-1 text-sm">
-        {PROFILES.filter((p) => p.featured).map((p) => <li class="border-t pt-1"><b>{p.label}</b> <span class="text-muted-foreground">{p.blurb}</span></li>)}
-      </ul>
-    </li>
-    <li class="rounded-lg border bg-card p-4">
-      <p class="text-sm text-muted-foreground">03</p>
-      <h2 class="mt-1 text-lg font-semibold">Tuned for MTF buy and hold</h2>
-      <p class="mt-1 text-sm text-muted-foreground">An after-tax, after-interest 1-year column subtracts about 12% MTF interest and 12.5% LTCG, so you see the leveraged, taxed return and not the gross one. Full tax logic on the methodology page.</p>
-    </li>
-    <li class="rounded-lg border bg-card p-4">
-      <p class="text-sm text-muted-foreground">Tools</p>
-      <h2 class="mt-1 text-lg font-semibold">Filter builder</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Any metric, sector, MTF-eligible, Nifty 500.</p>
-    </li>
-    <li class="rounded-lg border bg-card p-4">
-      <p class="text-sm text-muted-foreground">Tools</p>
-      <h2 class="mt-1 text-lg font-semibold">Watchlist and compare</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Star up to 8 stocks and compare them side by side.</p>
-    </li>
-    <li class="rounded-lg border bg-card p-4">
-      <p class="text-sm text-muted-foreground">Tools</p>
-      <h2 class="mt-1 text-lg font-semibold">Sector view, CSV, share URL</h2>
-      <p class="mt-1 text-sm text-muted-foreground">Medians and the strongest name per sector. Export the whole screen or share it by link.</p>
-    </li>
+    {cards.map((c) => (
+      <li>
+        <Card size="sm" className="h-full">
+          <CardHeader>
+            <CardDescription>{c.k}</CardDescription>
+            <CardTitle className="text-lg font-semibold" role="heading" aria-level={2}>{c.t}</CardTitle>
+          </CardHeader>
+          <CardContent>
+            <p class="text-sm text-muted-foreground">{c.d}</p>
+            {c.presets && (
+              <ul class="grid gap-1 text-sm">
+                {PROFILES.filter((p) => p.featured).map((p) => <li class="border-t pt-1"><b>{p.label}</b> <span class="text-muted-foreground">{p.blurb}</span></li>)}
+              </ul>
+            )}
+          </CardContent>
+        </Card>
+      </li>
+    ))}
   </ul>
   <p class="mt-8 text-sm text-muted-foreground">Not investment or tax advice. An educational screen.</p>
 </Base>

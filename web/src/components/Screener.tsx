@@ -10,6 +10,11 @@ import {
   buildPctEngine, composite, drivers, aftertax1y, scanMembership, cloneWeights,
   type Col, type Preset, type PresetGroup, type Weights, type PctEngine,
 } from '../lib/scoring';
+import { Alert, AlertDescription, AlertTitle } from '@chirag127/oriz-shell/ui/alert';
+import { Badge } from '@chirag127/oriz-shell/ui/badge';
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import { Card, CardAction, CardContent, CardHeader, CardTitle } from '@chirag127/oriz-shell/ui/card';
+import { Skeleton } from '@chirag127/oriz-shell/ui/skeleton';
 import { HeatBar } from './HeatBar';
 import { FilterBuilder, type Filter, passes } from './FilterBuilder';
 import { FundamentalSliders } from './FundamentalSliders';
@@ -40,8 +45,8 @@ export default function Screener({ demo, hasAi }: { demo: boolean; hasAi: boolea
       .catch(() => setErr(true));
   }, []);
 
-  if (err) return <div className="loading err">Couldn’t load screener data — try again after the next daily run.</div>;
-  if (!data) return <div className="loading"><span className="pulse" aria-hidden="true"></span>Loading the universe…</div>;
+  if (err) return <Alert variant="destructive"><AlertTitle>Couldn’t load screener data</AlertTitle><AlertDescription>Try again after the next daily run.</AlertDescription></Alert>;
+  if (!data) return <div role="status" aria-label="Loading the universe" className="grid gap-3"><Skeleton className="h-24 w-full" /><Skeleton className="h-96 w-full" /></div>;
   return <Board data={data} />;
 }
 
@@ -156,11 +161,12 @@ function Board({ data }: { data: Payload }) {
   return (
     <div className="scr">
       {data.__demo && (
-        <div className="demo-banner" role="status">
-          <span className="pulse" aria-hidden="true"></span>
-          <b>Demo data.</b> The daily pipeline hasn’t published <code>nifty_all_metrics.json</code> yet —
-          numbers are illustrative. Every control below is fully live; real figures land on the next run.
-        </div>
+        <Alert className="mb-4">
+          <AlertTitle>Demo data</AlertTitle>
+          <AlertDescription>
+            The daily pipeline hasn’t published <code>nifty_all_metrics.json</code> yet. Numbers are illustrative. Every control below is fully live; real figures land on the next run.
+          </AlertDescription>
+        </Alert>
       )}
 
       {data.ai && <AiCard ai={data.ai} rows={rows} />}
@@ -176,26 +182,27 @@ function Board({ data }: { data: Payload }) {
             <span className="pg-label">{g}</span>
             <div className="profile-row">
               {PRESETS.filter((p) => p.group === g).map((p) => (
-                <button
+                <Button
                   key={p.id}
-                  className={'profile-chip' + (preset === p.id ? ' active' : '') + (p.featured ? ' featured' : '')}
+                  variant={preset === p.id ? 'default' : 'outline'}
+                  className="h-auto rounded-full px-4 py-2"
                   onClick={() => applyPreset(p.id)}
                   aria-pressed={preset === p.id}
                 >
-                  {p.featured && <span className="star" aria-hidden="true">★</span>}
+                  {p.featured && <span aria-hidden="true">★</span>}
                   {p.label}
-                </button>
+                </Button>
               ))}
             </div>
           </div>
         ))}
-        {preset === 'custom' && <div className="profile-row"><span className="profile-chip active custom">Custom mix</span></div>}
+        {preset === 'custom' && <div className="profile-row"><Badge className="h-auto px-4 py-2 italic">Custom mix</Badge></div>}
         {/* variant selector for the featured Quality-Value + turnaround scan */}
         {activePreset?.variants && (
           <div className="variant-row">
             <span className="pg-label">turn</span>
             {activePreset.variants.map((vv) => (
-              <button key={vv.id} className={'vchip' + (variant === vv.id ? ' on' : '')} onClick={() => applyPreset(activePreset.id, vv.id)}>{vv.label}</button>
+              <Button key={vv.id} size="xs" variant={variant === vv.id ? 'default' : 'outline'} className="rounded-full" aria-pressed={variant === vv.id} onClick={() => applyPreset(activePreset.id, vv.id)}>{vv.label}</Button>
             ))}
           </div>
         )}
@@ -213,9 +220,9 @@ function Board({ data }: { data: Payload }) {
             <summary>Advanced filter builder</summary>
             <FilterBuilder filters={filters} setFilters={onFilters} />
           </details>
-          <div className="panel actions">
-            <button className="btn ghost" onClick={reset}>reset</button>
-            <button className="btn" onClick={share}>share screen ↗</button>
+          <div className="mb-3.5 flex gap-2">
+            <Button variant="outline" className="flex-1" onClick={reset}>reset</Button>
+            <Button className="flex-1" onClick={share}>share screen ↗</Button>
           </div>
         </aside>
 
@@ -227,9 +234,9 @@ function Board({ data }: { data: Payload }) {
               {' '}({rows.length.toLocaleString('en-IN')} total)
             </div>
             <div className="rb-actions">
-              <button className={'mini' + (topOnly ? ' on' : '')} onClick={() => setTopOnly((t) => !t)}>top {TOP_N}</button>
-              <button className={'mini' + (showSector ? ' on' : '')} onClick={() => setShowSector((s) => !s)}>sector view</button>
-              <button className="mini" onClick={() => exportCsv(shown)}>export CSV</button>
+              <Button size="sm" variant={topOnly ? 'default' : 'outline'} aria-pressed={topOnly} onClick={() => setTopOnly((t) => !t)}>top {TOP_N}</Button>
+              <Button size="sm" variant={showSector ? 'default' : 'outline'} aria-pressed={showSector} onClick={() => setShowSector((s) => !s)}>sector view</Button>
+              <Button size="sm" variant="outline" onClick={() => exportCsv(shown)}>export CSV</Button>
             </div>
           </div>
           <Grid
@@ -292,9 +299,9 @@ function Grid({
           const on = watch.has(sym);
           return (
             <div className="sym-cell">
-              <button className={'star-btn' + (on ? ' on' : '')} aria-label="watchlist" onClick={(e) => { e.stopPropagation(); toggleWatch(sym); }}>{on ? '★' : '☆'}</button>
+              <Button variant="ghost" size="icon-xs" aria-label={`watchlist ${sym}`} aria-pressed={on} onClick={(e) => { e.stopPropagation(); toggleWatch(sym); }}>{on ? '★' : '☆'}</Button>
               <div className="sym-txt">
-                <div className="sym">{sym}{r.mtf_eligible && <span className="tag-mtf" title="F&O / MTF-eligible">MTF</span>}{r.n500 && <span className="tag-n500" title="Nifty 500 member">500</span>}</div>
+                <div className="sym">{sym}{r.mtf_eligible && <Badge variant="secondary" className="h-4 px-1 font-mono text-[9px]" title="F&O / MTF-eligible">MTF</Badge>}{r.n500 && <Badge variant="outline" className="h-4 px-1 font-mono text-[9px]" title="Nifty 500 member">500</Badge>}</div>
                 <div className="sym-name">{r.name || ''}</div>
               </div>
             </div>
@@ -336,10 +343,10 @@ function Grid({
               const isText = (col as { meta?: { text?: boolean } }).meta?.text;
               return (
                 <th key={h.id} className={(isText ? 'th-text ' : '') + (h.column.id === 'composite' ? 'th-hero' : '')} style={{ width: h.getSize() }}>
-                  <button className={'sort-btn' + (dir ? ' active' : '')} onClick={h.column.getToggleSortingHandler()} disabled={!canSort}>
+                  <Button variant="ghost" size="sm" className={'h-10 w-full justify-[inherit] rounded-none px-3 font-mono text-[10px] tracking-wider uppercase' + (dir ? ' text-primary' : ' text-muted-foreground')} onClick={h.column.getToggleSortingHandler()} disabled={!canSort}>
                     {flexRender(col.header, h.getContext())}
                     {dir === 'desc' ? ' ↓' : dir === 'asc' ? ' ↑' : ''}
-                  </button>
+                  </Button>
                 </th>
               );
             })}
@@ -383,7 +390,10 @@ function colDef(c: Col): ColumnDef<Aug> {
       const v = getValue();
       if (c.key === 'consensus') {
         const s = v ? String(v) : '—';
-        return <span className={'rating r-' + s.toLowerCase().replace(/[^a-z]/g, '')}>{s}</span>;
+        const k = s.toLowerCase().replace(/[^a-z]/g, '');
+        const good = ['buy', 'strongbuy', 'outperform'].includes(k);
+        const bad = ['sell', 'underperform'].includes(k);
+        return <Badge variant={good ? 'default' : bad ? 'destructive' : 'secondary'} className="font-mono text-[10.5px]">{s}</Badge>;
       }
       const out = FMT[c.fmt](v ?? undefined);
       if (colorCls(c.key) === 'signed' && typeof v === 'number') {
@@ -424,8 +434,11 @@ function SectorView({ rows, derived }: { rows: StockRow[]; derived: (r: StockRow
   }, [rows, derived]);
 
   return (
-    <section className="panel sector-panel">
-      <h2>Sector view — median metrics + strongest name</h2>
+    <Card size="sm" className="mt-1 mb-3.5">
+      <CardHeader>
+        <CardTitle className="font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase" role="heading" aria-level={2}>Sector view — median metrics + strongest name</CardTitle>
+      </CardHeader>
+      <CardContent>
       <div className="table-scroll static">
         <table className="stable sector-table">
           <thead><tr><th className="th-text">Sector</th><th>n</th><th>Med composite</th><th>Med PE</th><th>Med ROE %</th><th>Med 1Y %</th><th className="th-text">Top quality name</th></tr></thead>
@@ -445,7 +458,8 @@ function SectorView({ rows, derived }: { rows: StockRow[]; derived: (r: StockRow
         </table>
       </div>
       <p className="note">Median across sector members (n≥4). “Top quality name” = highest-composite stock passing the quality flag.</p>
-    </section>
+      </CardContent>
+    </Card>
   );
 }
 
@@ -458,11 +472,12 @@ function AiCard({ ai, rows }: { ai: NonNullable<Payload['ai']>; rows: StockRow[]
   }, [rows]);
   const scanLabel = (id: string) => byId(id)?.label ?? id;
   return (
-    <section className="panel ai-card">
-      <div className="ai-head">
-        <h2>AI read</h2>
-        <span className="ai-tag">{ai.disclaimer || 'AI-generated · not investment advice'}</span>
-      </div>
+    <Card size="sm" className="mb-3.5">
+      <CardHeader>
+        <CardTitle className="font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase" role="heading" aria-level={2}>AI read</CardTitle>
+        <CardAction><Badge variant="outline" className="font-mono text-[10px] uppercase">{ai.disclaimer || 'AI-generated · not investment advice'}</Badge></CardAction>
+      </CardHeader>
+      <CardContent>
       {ai.daily && <p className="ai-daily">{ai.daily}</p>}
       {ai.stocks?.length ? (
         <ul className="ai-picks">
@@ -481,7 +496,8 @@ function AiCard({ ai, rows }: { ai: NonNullable<Payload['ai']>; rows: StockRow[]
           })}
         </ul>
       ) : null}
-    </section>
+      </CardContent>
+    </Card>
   );
 }
 

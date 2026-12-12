@@ -1,4 +1,6 @@
 import { useMemo } from 'react';
+import { Button } from '@chirag127/oriz-shell/ui/button';
+import { Card, CardContent, CardHeader, CardTitle, CardAction } from '@chirag127/oriz-shell/ui/card';
 import type { StockRow } from '../lib/screener';
 import { composite, type Weights, type PctEngine } from '../lib/scoring';
 
@@ -39,11 +41,12 @@ export function Compare({
     k === 'composite' ? composite(r, weights, eng) : (typeof r[k] === 'number' ? (r[k] as number) : null);
 
   return (
-    <section className="panel compare-panel">
-      <div className="phead">
-        <h2>Watchlist &amp; compare ({watch.size})</h2>
-        {watch.size > 0 && <button className="mini" onClick={clear}>clear</button>}
-      </div>
+    <Card size="sm" className="mt-1 mb-3.5">
+      <CardHeader>
+        <CardTitle className="font-mono text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase" role="heading" aria-level={2}>Watchlist &amp; compare ({watch.size})</CardTitle>
+        {watch.size > 0 && <CardAction><Button variant="outline" size="xs" onClick={clear}>clear</Button></CardAction>}
+      </CardHeader>
+      <CardContent>
       {!picked.length ? (
         <div className="cmp-empty">
           <span className="cmp-empty-star">☆</span>
@@ -57,7 +60,7 @@ export function Compare({
                 <th className="th-text">Metric</th>
                 {picked.map((p) => (
                   <th key={p.symbol}>
-                    <div className="cmp-sym">{p.symbol}<button className="cmp-x" aria-label="remove" onClick={() => toggleWatch(p.symbol)}>×</button></div>
+                    <div className="cmp-sym">{p.symbol}<Button variant="ghost" size="icon-xs" aria-label={`remove ${p.symbol}`} onClick={() => toggleWatch(p.symbol)}>×</Button></div>
                     <div className="cmp-sec">{p.sector || ''}</div>
                   </th>
                 ))}
@@ -81,6 +84,7 @@ export function Compare({
           </table>
         </div>
       )}
-    </section>
+      </CardContent>
+    </Card>
   );
 }

@@ -1,5 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
+import { Card, CardContent } from '@chirag127/oriz-shell/ui/card';
 import Screener from '../components/Screener.tsx';
 import { loadMetrics, isDemo } from '../lib/screener';
 
@@ -24,11 +25,11 @@ const hasAi = Boolean(data.ai);
       <h1>Rank the market by return potential</h1>
       <p class="sub">Every listed Indian stock, ranked by a single composite that is a <b>weighted percentile average of the fundamentals themselves</b>. Pick a <b>scan preset</b>, drag each metric's <b>filter band</b> and <b>weight</b> (PE, PB, ROE, D/E…), and read the <b>after-tax MTF buy-and-hold</b> return. Runs entirely in your browser.</p>
     </div>
-    <dl class="stat-row">
-      <div class="stat"><dt>Universe</dt><dd>{count.toLocaleString('en-IN')}</dd><span>listed stocks</span></div>
-      <div class="stat"><dt>MTF-eligible</dt><dd>{mtf.toLocaleString('en-IN')}</dd><span>F&amp;O names</span></div>
-      <div class="stat"><dt>Updated</dt><dd class="ts">{updated}</dd><span>{demo ? 'demo' : 'daily'}</span></div>
-    </dl>
+    <div class="stat-row">
+      <Card size="sm" className="min-w-28"><CardContent><span class="k block">Universe</span><b class="v block">{count.toLocaleString('en-IN')}</b><span>listed stocks</span></CardContent></Card>
+      <Card size="sm" className="min-w-28"><CardContent><span class="k block">MTF-eligible</span><b class="v block">{mtf.toLocaleString('en-IN')}</b><span>F&amp;O names</span></CardContent></Card>
+      <Card size="sm" className="min-w-28"><CardContent><span class="k block">Updated</span><b class="v block ts">{updated}</b><span>{demo ? 'demo' : 'daily'}</span></CardContent></Card>
+    </div>
   </header>
 
   <Screener demo={demo} hasAi={hasAi} client:load />
@@ -50,10 +51,10 @@ const hasAi = Boolean(data.ai);
     background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
     padding: 12px 16px; min-width: 108px; text-align: left;
   }
-  .stat dt { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dimmer); }
-  .stat dd { font-family: var(--font-disp); font-weight: 600; font-size: 26px; margin: 4px 0 0; color: var(--ink); line-height: 1; }
-  .stat dd.ts { font-size: 14px; font-family: var(--font-mono); }
-  .stat span { font-size: 11px; color: var(--dim); }
+  .stat-row .k { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--dimmer); }
+  .stat-row .v { font-family: var(--font-disp); font-weight: 600; font-size: 26px; margin: 4px 0 0; color: var(--ink); line-height: 1; }
+  .stat-row .v.ts { font-size: 14px; font-family: var(--font-mono); }
+  .stat-row span:not(.k) { font-size: 11px; color: var(--dim); }
 
   /* ---- screener shell ---------------------------------------------------- */
   .scr { padding-bottom: 20px; }
