@@ -48,13 +48,13 @@ const piotroski = [
   title="Methodology & tax rules — how the return-potential composite + MTF screener works | Nifty Signal"
   desc="The source of truth: every metric explained, the composite formula, the weighting profiles, the Piotroski 9-point breakdown, the MTF 1-year buy-and-hold rationale, and the full India equity tax section (LTCG 12.5% vs STCG 20%, exemption, dividend drag, churn-after-12-months)."
 >
-  <header class="top wrap wrap-narrow">
+  <header class="top">
     <span class="kicker">the source of truth</span>
     <h1>How this works</h1>
     <p class="sub">Every metric, the composite formula, the weighting profiles, the Piotroski breakdown, the MTF strategy, and the full tax logic. Plain language. This page — not a README — is the methodology of record.</p>
   </header>
 
-  <main class="wrap wrap-narrow doc">
+  <div class="doc oriz-reading">
     <nav class="toc panel">
       <a href="#composite">The composite</a>
       <a href="#profiles">Presets, bands &amp; weights</a>
@@ -197,19 +197,14 @@ higher composite = higher return potential (0–100)</pre>
       <h2>Disclaimer</h2>
       <p><b>Not investment or tax advice.</b> This is an educational screen, not a recommendation. Low multiples don’t make a stock cheap in reality; a high composite is a starting point for research, not a buy signal. PSUs are cyclical and policy-exposed — they dominate low-PE screens for reasons that don’t always reverse. Leverage (MTF) can lose more than your capital. Data is best-effort from keyless public sources and can be stale, partial, or wrong. Do your own research; consult a registered adviser and a tax professional.</p>
     </section>
-  </main>
+  </div>
 
-  <footer>
-    <div class="wrap wrap-narrow">
-      <a href="/screener">← back to the screener</a> · Not investment/tax advice · <a href="https://oriz.in">oriz.in</a>
-    </div>
-  </footer>
 </Base>
 
 <style>
-  .top { text-align: center; padding: 44px 24px 8px; }
-  .top .sub { color: var(--dim); max-width: 60ch; margin: 12px auto 0; }
-  .doc { padding-top: 8px; }
+  .top { padding: 0 0 8px; }
+  .top .sub { color: var(--dim); max-width: 62ch; margin: 12px 0 0; }
+  .doc { padding-top: 8px; font-size: 1rem; }
   .panel {
     background: var(--panel); border: 1px solid var(--line);
     border-radius: 14px; padding: 22px 24px; margin: 0 0 16px;
@@ -255,7 +250,6 @@ higher composite = higher return potential (0–100)</pre>
   .disc h2 { color: var(--bad); }
   .disc p { color: var(--dim); font-size: 13px; }
 
-  footer a { color: var(--gold); }
   @media (max-width: 640px) {
     .mtable, .mtable thead, .mtable tbody, .mtable tr, .mtable td, .mtable th { display: block; }
     .mtable thead { display: none; }

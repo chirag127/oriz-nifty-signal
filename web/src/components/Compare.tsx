@@ -1,4 +1,4 @@
-import { useMemo } from 'preact/hooks';
+import { useMemo } from 'react';
 import type { StockRow } from '../lib/screener';
 import { composite, type Weights, type PctEngine } from '../lib/scoring';
 
@@ -39,26 +39,26 @@ export function Compare({
     k === 'composite' ? composite(r, weights, eng) : (typeof r[k] === 'number' ? (r[k] as number) : null);
 
   return (
-    <section class="panel compare-panel">
-      <div class="phead">
+    <section className="panel compare-panel">
+      <div className="phead">
         <h2>Watchlist &amp; compare ({watch.size})</h2>
-        {watch.size > 0 && <button class="mini" onClick={clear}>clear</button>}
+        {watch.size > 0 && <button className="mini" onClick={clear}>clear</button>}
       </div>
       {!picked.length ? (
-        <div class="cmp-empty">
-          <span class="cmp-empty-star">☆</span>
+        <div className="cmp-empty">
+          <span className="cmp-empty-star">☆</span>
           <p>Star stocks in the table to compare up to 8 side-by-side — the “pick your basket” workflow.</p>
         </div>
       ) : (
-        <div class="table-scroll static">
-          <table class="stable cmp-table">
+        <div className="table-scroll static">
+          <table className="stable cmp-table">
             <thead>
               <tr>
-                <th class="th-text">Metric</th>
+                <th className="th-text">Metric</th>
                 {picked.map((p) => (
                   <th key={p.symbol}>
-                    <div class="cmp-sym">{p.symbol}<button class="cmp-x" aria-label="remove" onClick={() => toggleWatch(p.symbol)}>×</button></div>
-                    <div class="cmp-sec">{p.sector || ''}</div>
+                    <div className="cmp-sym">{p.symbol}<button className="cmp-x" aria-label="remove" onClick={() => toggleWatch(p.symbol)}>×</button></div>
+                    <div className="cmp-sec">{p.sector || ''}</div>
                   </th>
                 ))}
               </tr>
@@ -70,9 +70,9 @@ export function Compare({
                 const best = valid.length > 1 ? (m.hi === 'high' ? Math.max(...valid) : Math.min(...valid)) : null;
                 return (
                   <tr key={m.key}>
-                    <td class="td-text cmp-metric">{m.label}</td>
+                    <td className="td-text cmp-metric">{m.label}</td>
                     {vals.map((v, i) => (
-                      <td key={i} class={best != null && v === best ? 'best' : ''}>{f[m.fmt](v)}</td>
+                      <td key={i} className={best != null && v === best ? 'best' : ''}>{f[m.fmt](v)}</td>
                     ))}
                   </tr>
                 );

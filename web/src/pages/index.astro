@@ -8,88 +8,49 @@ const count = (data.count ?? data.stocks.length).toLocaleString('en-IN');
 ---
 
 <Base active="signal">
-  <header class="lp-hero wrap">
-    <span class="kicker">nifty.oriz.in · Indian equity intelligence</span>
-    <h1>The market, ranked by<br /><span class="hl">return potential</span>.</h1>
-    <p class="sub">A backend-free screener over <b>{count}</b> listed Indian stocks. One composite is a <b>weighted percentile average of the fundamentals themselves</b> — pick a scan, set each metric's filter band and weight, share the exact screen by URL.</p>
-    <div class="cta">
-      <a class="btn-lg" href="/screener">Open the screener →</a>
-      <a class="btn-lg ghost" href="/methodology">How it works</a>
-    </div>
-  </header>
+  <div class="space-y-2">
+    <h1>The market, ranked by return potential</h1>
+    <p class="sub">A backend-free screener over <b>{count}</b> listed Indian stocks. One composite is a <b>weighted percentile average of the fundamentals themselves</b>. Pick a scan, set each metric's filter band and weight, share the exact screen by URL.</p>
+  </div>
+  <div class="mt-4 flex flex-wrap gap-3">
+    <a href="/screener/" class="inline-flex h-11 items-center rounded-md bg-primary px-5 font-medium text-primary-foreground hover:opacity-90">Open the screener</a>
+    <a href="/methodology/" class="inline-flex h-11 items-center rounded-md border px-5 font-medium hover:bg-muted">How it works</a>
+  </div>
 
-  <main class="wrap">
-    <section class="cards">
-      <article class="card">
-        <span class="cn">01</span>
-        <h3>Fundamentals are the score</h3>
-        <p>Screener.in shows metrics one at a time. Here every stock gets one composite — a weighted percentile average of its raw fundamentals — visualised as a heat gauge, not a bare number.</p>
-      </article>
-      <article class="card">
-        <span class="cn">02</span>
-        <h3>Per-metric band + weight</h3>
-        <p>Each of ~28 metrics has a filter band and a weight dial. The band screens; the weight sets how much it drives the rank. Presets re-tilt both — the ranking recomputes live in your browser.</p>
-        <ul class="prof-list">
-          {PROFILES.filter((p) => p.featured).map((p) => <li><b>{p.label}</b> — {p.blurb}</li>)}
-        </ul>
-      </article>
-      <article class="card">
-        <span class="cn">03</span>
-        <h3>Tuned for MTF buy-and-hold</h3>
-        <p>An after-tax, after-interest 1-year column subtracts ~12% MTF interest and 12.5% LTCG, so you see the leveraged, taxed return — not the gross one. Full tax logic on the methodology page.</p>
-      </article>
-    </section>
-
-    <section class="strip">
-      <div><b>Filter builder</b><span>any metric, sector, MTF-eligible, Nifty 500</span></div>
-      <div><b>Watchlist &amp; compare</b><span>star up to 8, side-by-side</span></div>
-      <div><b>Sector view</b><span>medians + strongest name per sector</span></div>
-      <div><b>CSV export &amp; shareable URL</b><span>the whole screen, portable</span></div>
-    </section>
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>Not investment or tax advice — an educational screen. Data best-effort from keyless public sources.</span>
-      <a href="/screener">screener →</a>
-      <a href="https://oriz.in">oriz.in</a>
-    </div>
-  </footer>
+  <ul class="mt-8 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(min(100%,22rem),1fr))]">
+    <li class="rounded-lg border bg-card p-4">
+      <p class="text-sm text-muted-foreground">01</p>
+      <h2 class="mt-1 text-lg font-semibold">Fundamentals are the score</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Screener.in shows metrics one at a time. Here every stock gets one composite, a weighted percentile average of its raw fundamentals, shown as a heat gauge and not a bare number.</p>
+    </li>
+    <li class="rounded-lg border bg-card p-4">
+      <p class="text-sm text-muted-foreground">02</p>
+      <h2 class="mt-1 text-lg font-semibold">Per-metric band and weight</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Each of about 28 metrics has a filter band and a weight dial. The band screens; the weight sets how much it drives the rank. Presets re-tilt both, and the ranking recomputes live in your browser.</p>
+      <ul class="mt-3 grid gap-1 text-sm">
+        {PROFILES.filter((p) => p.featured).map((p) => <li class="border-t pt-1"><b>{p.label}</b> <span class="text-muted-foreground">{p.blurb}</span></li>)}
+      </ul>
+    </li>
+    <li class="rounded-lg border bg-card p-4">
+      <p class="text-sm text-muted-foreground">03</p>
+      <h2 class="mt-1 text-lg font-semibold">Tuned for MTF buy and hold</h2>
+      <p class="mt-1 text-sm text-muted-foreground">An after-tax, after-interest 1-year column subtracts about 12% MTF interest and 12.5% LTCG, so you see the leveraged, taxed return and not the gross one. Full tax logic on the methodology page.</p>
+    </li>
+    <li class="rounded-lg border bg-card p-4">
+      <p class="text-sm text-muted-foreground">Tools</p>
+      <h2 class="mt-1 text-lg font-semibold">Filter builder</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Any metric, sector, MTF-eligible, Nifty 500.</p>
+    </li>
+    <li class="rounded-lg border bg-card p-4">
+      <p class="text-sm text-muted-foreground">Tools</p>
+      <h2 class="mt-1 text-lg font-semibold">Watchlist and compare</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Star up to 8 stocks and compare them side by side.</p>
+    </li>
+    <li class="rounded-lg border bg-card p-4">
+      <p class="text-sm text-muted-foreground">Tools</p>
+      <h2 class="mt-1 text-lg font-semibold">Sector view, CSV, share URL</h2>
+      <p class="mt-1 text-sm text-muted-foreground">Medians and the strongest name per sector. Export the whole screen or share it by link.</p>
+    </li>
+  </ul>
+  <p class="mt-8 text-sm text-muted-foreground">Not investment or tax advice. An educational screen.</p>
 </Base>
-
-<style>
-  .lp-hero { text-align: center; padding: 70px 24px 40px; }
-  .lp-hero h1 { margin: 14px auto 0; }
-  .lp-hero .hl { color: var(--gold); font-style: italic; }
-  .lp-hero .sub { color: var(--dim); font-size: 17px; max-width: 60ch; margin: 18px auto 0; }
-  .cta { display: flex; gap: 12px; justify-content: center; margin: 30px 0 0; flex-wrap: wrap; }
-  .btn-lg {
-    font-family: var(--font-mono); font-size: 14px; font-weight: 700; color: #1a1408;
-    background: var(--gold); border-radius: 10px; padding: 13px 26px; transition: 0.12s;
-  }
-  .btn-lg:hover { background: var(--gold-soft); }
-  .btn-lg.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line-2); }
-  .btn-lg.ghost:hover { border-color: var(--gold); color: var(--gold-soft); }
-
-  .cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin: 28px 0 16px; }
-  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 22px; position: relative; }
-  .card .cn { font-family: var(--font-mono); font-size: 11px; color: var(--gold); letter-spacing: 0.1em; }
-  .card h3 { font-family: var(--font-disp); font-weight: 600; font-size: 20px; margin: 8px 0 8px; letter-spacing: -0.01em; }
-  .card p { color: var(--dim); font-size: 14px; margin: 0; }
-  .prof-list { list-style: none; margin: 14px 0 0; padding: 0; }
-  .prof-list li { font-size: 12px; color: var(--dim); padding: 5px 0; border-top: 1px solid var(--line); }
-  .prof-list b { font-family: var(--font-mono); color: var(--ink); font-size: 11.5px; }
-
-  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin: 16px 0 20px; }
-  .strip div { background: var(--bg-2); border: 1px solid var(--line); border-radius: 12px; padding: 16px; }
-  .strip b { font-family: var(--font-disp); font-weight: 600; font-size: 15px; display: block; }
-  .strip span { font-size: 12px; color: var(--dim); }
-
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 6px 14px; }
-  footer a { color: var(--gold); }
-
-  @media (max-width: 860px) {
-    .cards { grid-template-columns: 1fr; }
-    .strip { grid-template-columns: 1fr 1fr; }
-  }
-</style>

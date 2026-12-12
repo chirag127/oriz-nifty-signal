@@ -22,24 +22,24 @@ export function HeatBar({
   const totalC = drivers.reduce((a, d) => a + Math.abs(d.contrib), 0) || 1;
 
   return (
-    <div class="heat">
-      <span class={'rank' + (top ? ' top' : '') + (rank <= 10 ? ' t10' : '')}>{rank}</span>
-      <div class="heat-body">
-        <div class="gauge" title={`return-potential composite ${value == null ? '—' : v.toFixed(0)}/100`}>
-          <span class="fill" style={{ left: '0%', width: `${pct}%`, background: col }}></span>
+    <div className="heat">
+      <span className={'rank' + (top ? ' top' : '') + (rank <= 10 ? ' t10' : '')}>{rank}</span>
+      <div className="heat-body">
+        <div className="gauge" title={`return-potential composite ${value == null ? '—' : v.toFixed(0)}/100`}>
+          <span className="fill" style={{ left: '0%', width: `${pct}%`, background: col }}></span>
         </div>
-        <div class="drv" aria-hidden="true">
+        <div className="drv" aria-hidden="true">
           {drivers.map((d) => (
             <span
               key={d.key}
-              class="drv-seg"
+              className="drv-seg"
               title={`${d.label}: ${d.contrib.toFixed(1)}`}
               style={{ width: `${(Math.abs(d.contrib) / totalC) * 100}%`, background: GROUP_COLOR[d.group] }}
             ></span>
           ))}
         </div>
       </div>
-      <span class="zval" style={{ color: col }}>{value == null ? '—' : v.toFixed(0)}</span>
+      <span className="zval" style={{ color: col }}>{value == null ? '—' : v.toFixed(0)}</span>
     </div>
   );
 }

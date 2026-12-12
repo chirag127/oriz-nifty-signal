@@ -1,4 +1,4 @@
-import { useMemo, useState, useCallback, useRef, useEffect } from 'preact/hooks';
+import { useMemo, useState, useCallback, useRef, useEffect } from 'react';
 import {
   useReactTable, getCoreRowModel, flexRender,
   type ColumnDef, type SortingState,
@@ -40,8 +40,8 @@ export default function Screener({ demo, hasAi }: { demo: boolean; hasAi: boolea
       .catch(() => setErr(true));
   }, []);
 
-  if (err) return <div class="loading err">Couldn’t load screener data — try again after the next daily run.</div>;
-  if (!data) return <div class="loading"><span class="pulse" aria-hidden="true"></span>Loading the universe…</div>;
+  if (err) return <div className="loading err">Couldn’t load screener data — try again after the next daily run.</div>;
+  if (!data) return <div className="loading"><span className="pulse" aria-hidden="true"></span>Loading the universe…</div>;
   return <Board data={data} />;
 }
 
@@ -154,10 +154,10 @@ function Board({ data }: { data: Payload }) {
   const activePreset = byId(preset);
 
   return (
-    <div class="scr">
+    <div className="scr">
       {data.__demo && (
-        <div class="demo-banner" role="status">
-          <span class="pulse" aria-hidden="true"></span>
+        <div className="demo-banner" role="status">
+          <span className="pulse" aria-hidden="true"></span>
           <b>Demo data.</b> The daily pipeline hasn’t published <code>nifty_all_metrics.json</code> yet —
           numbers are illustrative. Every control below is fully live; real figures land on the next run.
         </div>
@@ -166,70 +166,70 @@ function Board({ data }: { data: Payload }) {
       {data.ai && <AiCard ai={data.ai} rows={rows} />}
 
       {/* PRESET picker — scans (filter bands + weight profile + sort) */}
-      <section class="profiles">
-        <div class="phead">
+      <section className="profiles">
+        <div className="phead">
           <h2>Presets — scans</h2>
-          <span class="pct-hint">each sets filter bands + weights + sort; surfaces the top {TOP_N} — narrow to your 5</span>
+          <span className="pct-hint">each sets filter bands + weights + sort; surfaces the top {TOP_N} — narrow to your 5</span>
         </div>
         {PRESET_GROUPS.map((g) => (
-          <div class="preset-group" key={g}>
-            <span class="pg-label">{g}</span>
-            <div class="profile-row">
+          <div className="preset-group" key={g}>
+            <span className="pg-label">{g}</span>
+            <div className="profile-row">
               {PRESETS.filter((p) => p.group === g).map((p) => (
                 <button
                   key={p.id}
-                  class={'profile-chip' + (preset === p.id ? ' active' : '') + (p.featured ? ' featured' : '')}
+                  className={'profile-chip' + (preset === p.id ? ' active' : '') + (p.featured ? ' featured' : '')}
                   onClick={() => applyPreset(p.id)}
                   aria-pressed={preset === p.id}
                 >
-                  {p.featured && <span class="star" aria-hidden="true">★</span>}
+                  {p.featured && <span className="star" aria-hidden="true">★</span>}
                   {p.label}
                 </button>
               ))}
             </div>
           </div>
         ))}
-        {preset === 'custom' && <div class="profile-row"><span class="profile-chip active custom">Custom mix</span></div>}
+        {preset === 'custom' && <div className="profile-row"><span className="profile-chip active custom">Custom mix</span></div>}
         {/* variant selector for the featured Quality-Value + turnaround scan */}
         {activePreset?.variants && (
-          <div class="variant-row">
-            <span class="pg-label">turn</span>
+          <div className="variant-row">
+            <span className="pg-label">turn</span>
             {activePreset.variants.map((vv) => (
-              <button key={vv.id} class={'vchip' + (variant === vv.id ? ' on' : '')} onClick={() => applyPreset(activePreset.id, vv.id)}>{vv.label}</button>
+              <button key={vv.id} className={'vchip' + (variant === vv.id ? ' on' : '')} onClick={() => applyPreset(activePreset.id, vv.id)}>{vv.label}</button>
             ))}
           </div>
         )}
-        <p class="profile-blurb">{preset === 'custom' ? 'Your own scan — the metric bands filter, the weights drive the composite rank live.' : activePreset?.blurb}</p>
+        <p className="profile-blurb">{preset === 'custom' ? 'Your own scan — the metric bands filter, the weights drive the composite rank live.' : activePreset?.blurb}</p>
       </section>
 
-      <div class="grid">
-        <aside class="controls">
+      <div className="scr-grid">
+        <aside className="controls">
           <FundamentalSliders
             filters={filters} setFilters={onFilters}
             weights={weights} setWeights={onWeights}
             onClear={clearControls}
           />
-          <details class="adv-filter">
+          <details className="adv-filter">
             <summary>Advanced filter builder</summary>
             <FilterBuilder filters={filters} setFilters={onFilters} />
           </details>
-          <div class="panel actions">
-            <button class="btn ghost" onClick={reset}>reset</button>
-            <button class="btn" onClick={share}>share screen ↗</button>
+          <div className="panel actions">
+            <button className="btn ghost" onClick={reset}>reset</button>
+            <button className="btn" onClick={share}>share screen ↗</button>
           </div>
         </aside>
 
-        <section class="results">
-          <div class="results-bar">
-            <div class="count">
+        <section className="results">
+          <div className="results-bar">
+            <div className="count">
               <b>{shown.length.toLocaleString('en-IN')}</b>
               {topOnly && view.length > TOP_N ? <> of top {TOP_N}</> : <> of {view.length.toLocaleString('en-IN')}</>}
               {' '}({rows.length.toLocaleString('en-IN')} total)
             </div>
-            <div class="rb-actions">
-              <button class={'mini' + (topOnly ? ' on' : '')} onClick={() => setTopOnly((t) => !t)}>top {TOP_N}</button>
-              <button class={'mini' + (showSector ? ' on' : '')} onClick={() => setShowSector((s) => !s)}>sector view</button>
-              <button class="mini" onClick={() => exportCsv(shown)}>export CSV</button>
+            <div className="rb-actions">
+              <button className={'mini' + (topOnly ? ' on' : '')} onClick={() => setTopOnly((t) => !t)}>top {TOP_N}</button>
+              <button className={'mini' + (showSector ? ' on' : '')} onClick={() => setShowSector((s) => !s)}>sector view</button>
+              <button className="mini" onClick={() => exportCsv(shown)}>export CSV</button>
             </div>
           </div>
           <Grid
@@ -291,11 +291,11 @@ function Grid({
           const sym = r.symbol;
           const on = watch.has(sym);
           return (
-            <div class="sym-cell">
-              <button class={'star-btn' + (on ? ' on' : '')} aria-label="watchlist" onClick={(e) => { e.stopPropagation(); toggleWatch(sym); }}>{on ? '★' : '☆'}</button>
-              <div class="sym-txt">
-                <div class="sym">{sym}{r.mtf_eligible && <span class="tag-mtf" title="F&O / MTF-eligible">MTF</span>}{r.n500 && <span class="tag-n500" title="Nifty 500 member">500</span>}</div>
-                <div class="sym-name">{r.name || ''}</div>
+            <div className="sym-cell">
+              <button className={'star-btn' + (on ? ' on' : '')} aria-label="watchlist" onClick={(e) => { e.stopPropagation(); toggleWatch(sym); }}>{on ? '★' : '☆'}</button>
+              <div className="sym-txt">
+                <div className="sym">{sym}{r.mtf_eligible && <span className="tag-mtf" title="F&O / MTF-eligible">MTF</span>}{r.n500 && <span className="tag-n500" title="Nifty 500 member">500</span>}</div>
+                <div className="sym-name">{r.name || ''}</div>
               </div>
             </div>
           );
@@ -325,8 +325,8 @@ function Grid({
   const padBot = items.length ? rowVirt.getTotalSize() - items[items.length - 1].end : 0;
 
   return (
-    <div class="table-scroll" ref={parentRef}>
-      <table class="stable">
+    <div className="table-scroll" ref={parentRef}>
+      <table className="stable">
         <thead>
           <tr>
             {table.getHeaderGroups()[0].headers.map((h) => {
@@ -335,8 +335,8 @@ function Grid({
               const dir = h.column.getIsSorted();
               const isText = (col as { meta?: { text?: boolean } }).meta?.text;
               return (
-                <th key={h.id} class={(isText ? 'th-text ' : '') + (h.column.id === 'composite' ? 'th-hero' : '')} style={{ width: h.getSize() }}>
-                  <button class={'sort-btn' + (dir ? ' active' : '')} onClick={h.column.getToggleSortingHandler()} disabled={!canSort}>
+                <th key={h.id} className={(isText ? 'th-text ' : '') + (h.column.id === 'composite' ? 'th-hero' : '')} style={{ width: h.getSize() }}>
+                  <button className={'sort-btn' + (dir ? ' active' : '')} onClick={h.column.getToggleSortingHandler()} disabled={!canSort}>
                     {flexRender(col.header, h.getContext())}
                     {dir === 'desc' ? ' ↓' : dir === 'asc' ? ' ↑' : ''}
                   </button>
@@ -350,11 +350,11 @@ function Grid({
           {items.map((vi) => {
             const row = sortedRows[vi.index];
             return (
-              <tr key={row.id} data-index={vi.index} ref={(n) => n && rowVirt.measureElement(n)}>
+              <tr key={row.id} data-index={vi.index} ref={(n) => { if (n) rowVirt.measureElement(n); }}>
                 {row.getVisibleCells().map((cell) => {
                   const meta = (cell.column.columnDef as { meta?: { text?: boolean; cls?: string } }).meta;
                   return (
-                    <td key={cell.id} class={(meta?.text ? 'td-text ' : '') + (cell.column.id === 'composite' ? 'td-hero ' : '') + (meta?.cls || '')}>
+                    <td key={cell.id} className={(meta?.text ? 'td-text ' : '') + (cell.column.id === 'composite' ? 'td-hero ' : '') + (meta?.cls || '')}>
                       {flexRender(cell.column.columnDef.cell, cell.getContext())}
                     </td>
                   );
@@ -365,7 +365,7 @@ function Grid({
           {padBot > 0 && <tr style={{ height: padBot }}><td colSpan={columns.length}></td></tr>}
         </tbody>
       </table>
-      {!sortedRows.length && <div class="empty">No stocks match — loosen a band.</div>}
+      {!sortedRows.length && <div className="empty">No stocks match — loosen a band.</div>}
     </div>
   );
 }
@@ -383,7 +383,7 @@ function colDef(c: Col): ColumnDef<Aug> {
       const v = getValue();
       if (c.key === 'consensus') {
         const s = v ? String(v) : '—';
-        return <span class={'rating r-' + s.toLowerCase().replace(/[^a-z]/g, '')}>{s}</span>;
+        return <span className={'rating r-' + s.toLowerCase().replace(/[^a-z]/g, '')}>{s}</span>;
       }
       const out = FMT[c.fmt](v ?? undefined);
       if (colorCls(c.key) === 'signed' && typeof v === 'number') {
@@ -424,27 +424,27 @@ function SectorView({ rows, derived }: { rows: StockRow[]; derived: (r: StockRow
   }, [rows, derived]);
 
   return (
-    <section class="panel sector-panel">
+    <section className="panel sector-panel">
       <h2>Sector view — median metrics + strongest name</h2>
-      <div class="table-scroll static">
-        <table class="stable sector-table">
-          <thead><tr><th class="th-text">Sector</th><th>n</th><th>Med composite</th><th>Med PE</th><th>Med ROE %</th><th>Med 1Y %</th><th class="th-text">Top quality name</th></tr></thead>
+      <div className="table-scroll static">
+        <table className="stable sector-table">
+          <thead><tr><th className="th-text">Sector</th><th>n</th><th>Med composite</th><th>Med PE</th><th>Med ROE %</th><th>Med 1Y %</th><th className="th-text">Top quality name</th></tr></thead>
           <tbody>
             {secs.map((s) => (
               <tr key={s.sector}>
-                <td class="td-text sec-name">{s.sector}</td>
+                <td className="td-text sec-name">{s.sector}</td>
                 <td>{s.n}</td>
-                <td><span class="zval" style={{ color: heatColor(s.comp ?? 50) }}>{FMT.pct(s.comp ?? undefined)}</span></td>
+                <td><span className="zval" style={{ color: heatColor(s.comp ?? 50) }}>{FMT.pct(s.comp ?? undefined)}</span></td>
                 <td>{FMT.x(s.pe ?? undefined)}</td>
                 <td>{FMT.n1(s.roe ?? undefined)}</td>
-                <td class="signed">{FMT.n1(s.r1y ?? undefined)}</td>
-                <td class="td-text sym">{s.top || '—'}</td>
+                <td className="signed">{FMT.n1(s.r1y ?? undefined)}</td>
+                <td className="td-text sym">{s.top || '—'}</td>
               </tr>
             ))}
           </tbody>
         </table>
       </div>
-      <p class="note">Median across sector members (n≥4). “Top quality name” = highest-composite stock passing the quality flag.</p>
+      <p className="note">Median across sector members (n≥4). “Top quality name” = highest-composite stock passing the quality flag.</p>
     </section>
   );
 }
@@ -458,23 +458,23 @@ function AiCard({ ai, rows }: { ai: NonNullable<Payload['ai']>; rows: StockRow[]
   }, [rows]);
   const scanLabel = (id: string) => byId(id)?.label ?? id;
   return (
-    <section class="panel ai-card">
-      <div class="ai-head">
+    <section className="panel ai-card">
+      <div className="ai-head">
         <h2>AI read</h2>
-        <span class="ai-tag">{ai.disclaimer || 'AI-generated · not investment advice'}</span>
+        <span className="ai-tag">{ai.disclaimer || 'AI-generated · not investment advice'}</span>
       </div>
-      {ai.daily && <p class="ai-daily">{ai.daily}</p>}
+      {ai.daily && <p className="ai-daily">{ai.daily}</p>}
       {ai.stocks?.length ? (
-        <ul class="ai-picks">
+        <ul className="ai-picks">
           {ai.stocks.slice(0, 10).map((p) => {
             const r = bySym[p.symbol];
             const scans = r ? scanMembership(r) : [];
             return (
               <li key={p.symbol}>
                 <b>{p.symbol}</b> {p.why_cheap && <span>{p.why_cheap}</span>}
-                {p.key_risk && <span class="ai-risk"> Risk: {p.key_risk}</span>}
+                {p.key_risk && <span className="ai-risk"> Risk: {p.key_risk}</span>}
                 {scans.length > 0 && (
-                  <span class="ai-scans"> Passes: {scans.map(scanLabel).join(', ')}</span>
+                  <span className="ai-scans"> Passes: {scans.map(scanLabel).join(', ')}</span>
                 )}
               </li>
             );

@@ -41,25 +41,25 @@ export function FundamentalSliders({ filters, setFilters, weights, setWeights, o
     const pctLo = ((lo - m.lo) / (m.hi - m.lo)) * 100;
     const pctHi = ((hi - m.lo) / (m.hi - m.lo)) * 100;
     return (
-      <div class={'srow' + (banded ? ' on' : '') + (w > 0 ? ' weighted' : '')} key={m.key}>
-        <div class="slab" title={m.help}>
-          <span class="sname">{m.label}<span class="sdir">{m.dir === -1 ? ' ↓good' : ' ↑good'}</span></span>
-          <span class="sval">{banded ? `${m.fmt(lo)}–${m.fmt(hi)}` : 'any'}</span>
+      <div className={'srow' + (banded ? ' on' : '') + (w > 0 ? ' weighted' : '')} key={m.key}>
+        <div className="slab" title={m.help}>
+          <span className="sname">{m.label}<span className="sdir">{m.dir === -1 ? ' ↓good' : ' ↑good'}</span></span>
+          <span className="sval">{banded ? `${m.fmt(lo)}–${m.fmt(hi)}` : 'any'}</span>
         </div>
-        <div class="strack">
-          <span class="sfill" style={{ left: pctLo + '%', right: (100 - pctHi) + '%' }}></span>
+        <div className="strack">
+          <span className="sfill" style={{ left: pctLo + '%', right: (100 - pctHi) + '%' }}></span>
           <input type="range" min={m.lo} max={m.hi} step={m.step} value={lo}
-            onInput={(e) => setRange(m, Math.min(+(e.target as HTMLInputElement).value, hi), hi)}
+            onChange={(e) => setRange(m, Math.min(+(e.target as HTMLInputElement).value, hi), hi)}
             aria-label={`${m.label} minimum`} />
           <input type="range" min={m.lo} max={m.hi} step={m.step} value={hi}
-            onInput={(e) => setRange(m, lo, Math.max(+(e.target as HTMLInputElement).value, lo))}
+            onChange={(e) => setRange(m, lo, Math.max(+(e.target as HTMLInputElement).value, lo))}
             aria-label={`${m.label} maximum`} />
         </div>
-        <div class="wdial" title="weight in the composite rank">
+        <div className="wdial" title="weight in the composite rank">
           <input type="range" min={0} max={30} step={1} value={w}
-            onInput={(e) => setWeight(m.key, +(e.target as HTMLInputElement).value)}
+            onChange={(e) => setWeight(m.key, +(e.target as HTMLInputElement).value)}
             aria-label={`${m.label} weight`} />
-          <span class="wval">{w}</span>
+          <span className="wval">{w}</span>
         </div>
       </div>
     );
@@ -69,27 +69,27 @@ export function FundamentalSliders({ filters, setFilters, weights, setWeights, o
   const byGroup = (g: string) => METRICS.filter((m) => m.group === g && !m.key6);
 
   return (
-    <section class="panel sliders-panel">
-      <div class="phead">
+    <section className="panel sliders-panel">
+      <div className="phead">
         <h2>Metrics — filter band + weight</h2>
-        <button class="mini" onClick={onClear}>clear</button>
+        <button className="mini" onClick={onClear}>clear</button>
       </div>
-      <div class="scol-head">
+      <div className="scol-head">
         <span>metric</span><span>filter band</span><span>weight</span>
       </div>
-      <div class="sgrid">{key6.map(row)}</div>
+      <div className="sgrid">{key6.map(row)}</div>
       {METRIC_GROUPS.map((g) => {
         const ms = byGroup(g);
         if (!ms.length) return null;
         const anyW = ms.some((m) => (weights[m.key] || 0) > 0);
         return (
-          <details class="scat" key={g} open={g === 'Valuation'}>
-            <summary>{g}<span class="scat-n">{ms.length}{anyW ? ' · weighted' : ''}</span></summary>
-            <div class="sgrid">{ms.map(row)}</div>
+          <details className="scat" key={g} open={g === 'Valuation'}>
+            <summary>{g}<span className="scat-n">{ms.length}{anyW ? ' · weighted' : ''}</span></summary>
+            <div className="sgrid">{ms.map(row)}</div>
           </details>
         );
       })}
-      <p class="note">Drag the <b>band</b> to filter (left at full = off, ignored). Drag the <b>weight</b> to set how much the metric drives the composite rank (0 = excluded). Default weights are value-heavy; presets re-tilt them.</p>
+      <p className="note">Drag the <b>band</b> to filter (left at full = off, ignored). Drag the <b>weight</b> to set how much the metric drives the composite rank (0 = excluded). Default weights are value-heavy; presets re-tilt them.</p>
     </section>
   );
 }

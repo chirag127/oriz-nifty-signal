@@ -18,10 +18,10 @@ const hasAi = Boolean(data.ai);
   title="Screener — rank every Indian stock by return potential | Nifty Signal"
   desc="Client-side screener over ~5,800 Indian stocks. Rank by a combined return-potential composite, re-weight the factors with weighting profiles, and read after-tax MTF buy-and-hold returns. Backend-free, shareable."
 >
-  <header class="hero wrap">
+  <header class="hero">
     <div class="hero-copy">
       <span class="kicker">Indian equity · return-potential screener</span>
-      <h1>Rank the market by <span class="hl">return potential</span>.</h1>
+      <h1>Rank the market by return potential</h1>
       <p class="sub">Every listed Indian stock, ranked by a single composite that is a <b>weighted percentile average of the fundamentals themselves</b>. Pick a <b>scan preset</b>, drag each metric's <b>filter band</b> and <b>weight</b> (PE, PB, ROE, D/E…), and read the <b>after-tax MTF buy-and-hold</b> return. Runs entirely in your browser.</p>
     </div>
     <dl class="stat-row">
@@ -31,24 +31,15 @@ const hasAi = Boolean(data.ai);
     </dl>
   </header>
 
-  <main class="wrap">
-    <Screener demo={demo} hasAi={hasAi} client:load />
-  </main>
-
-  <footer>
-    <div class="wrap">
-      <span>Not investment or tax advice — a screen, not a recommendation. Low multiples ≠ cheap; leverage can lose more than your capital.</span>
-      <a href="/methodology">methodology &amp; tax rules →</a>
-      <a href="https://oriz.in">oriz.in</a>
-    </div>
-  </footer>
+  <Screener demo={demo} hasAi={hasAi} client:load />
+  <p class="mt-6 text-sm text-muted-foreground">Not investment or tax advice. A screen, not a recommendation. Low multiples do not mean cheap; leverage can lose more than your capital. <a class="underline" href="/methodology/">Methodology and tax rules</a>.</p>
 </Base>
 
 <style is:global>
   /* ---- hero -------------------------------------------------------------- */
   .hero {
     display: grid; grid-template-columns: 1fr auto; gap: 40px; align-items: end;
-    padding: 40px 24px 26px;
+    padding: 0 0 20px;
   }
   .hero-copy { max-width: 62ch; }
   .hero h1 { margin-top: 12px; }
@@ -113,7 +104,7 @@ const hasAi = Boolean(data.ai);
   .vchip.on { background: color-mix(in srgb, var(--gold) 12%, var(--bg-2)); color: var(--gold-soft); border-color: var(--gold); }
   .profile-blurb { color: var(--dim); font-size: 13.5px; margin: 12px 0 0; min-height: 1.3em; max-width: 90ch; }
 
-  .grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
+  .scr-grid { display: grid; grid-template-columns: 320px minmax(0, 1fr); gap: 16px; align-items: start; }
 
   /* ---- weights (per-metric, in the slider rows) -------------------------- */
   .note { color: var(--dimmer); font-size: 11.5px; margin: 12px 0 0; line-height: 1.5; }
@@ -292,12 +283,10 @@ const hasAi = Boolean(data.ai);
   .ai-risk { color: var(--bad); }
   .ai-scans { color: var(--f-quality, var(--gold-soft)); font-size: 12px; }
 
-  footer .wrap span { max-width: 70ch; }
-
   @media (max-width: 940px) {
     .hero { grid-template-columns: 1fr; align-items: start; gap: 22px; }
     .stat-row { flex-wrap: wrap; }
-    .grid { grid-template-columns: minmax(0, 1fr); }
+    .scr-grid { grid-template-columns: minmax(0, 1fr); }
     .controls { min-width: 0; }
     .table-scroll { max-height: 70vh; }
   }

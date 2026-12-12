@@ -1,4 +1,4 @@
-import { useState } from 'preact/hooks';
+import { useState } from 'react';
 import type { StockRow } from '../lib/screener';
 import { COLS } from '../lib/scoring';
 
@@ -66,9 +66,9 @@ export function FilterBuilder({ filters, setFilters }: { filters: Filter[]; setF
   };
 
   return (
-    <section class="panel filter-panel">
+    <section className="panel filter-panel">
       <h2>Filter builder</h2>
-      <div class="fb-row">
+      <div className="fb-row">
         <select value={field} onChange={(e) => setField((e.target as HTMLSelectElement).value)} aria-label="metric">
           <optgroup label="Scores">
             <option value="composite">Composite (live)</option>
@@ -83,27 +83,27 @@ export function FilterBuilder({ filters, setFilters }: { filters: Filter[]; setF
         <select value={op} onChange={(e) => setOp((e.target as HTMLSelectElement).value)} aria-label="operator">
           {OPS.map(([v, l]) => <option value={v} key={v}>{l}</option>)}
         </select>
-        <input type="number" step="any" value={a} placeholder="value" onInput={(e) => setA((e.target as HTMLInputElement).value)} aria-label="value" />
-        {op === 'between' && <input type="number" step="any" value={b} placeholder="to" onInput={(e) => setB((e.target as HTMLInputElement).value)} aria-label="upper" />}
-        <button class="btn add" onClick={add}>add</button>
+        <input type="number" step="any" value={a} placeholder="value" onChange={(e) => setA((e.target as HTMLInputElement).value)} aria-label="value" />
+        {op === 'between' && <input type="number" step="any" value={b} placeholder="to" onChange={(e) => setB((e.target as HTMLInputElement).value)} aria-label="upper" />}
+        <button className="btn add" onClick={add}>add</button>
       </div>
 
-      <div class="quick">
-        <button class={'q' + (flagOn('mtf_eligible', true) ? ' on' : '')} onClick={() => toggleFlag('mtf_eligible', true)}>MTF-eligible</button>
-        <button class={'q' + (flagOn('quality_flag', true) ? ' on' : '')} onClick={() => toggleFlag('quality_flag', true)}>Quality</button>
-        <button class={'q' + (flagOn('n500', true) ? ' on' : '')} onClick={() => toggleFlag('n500', true)}>Nifty 500</button>
+      <div className="quick">
+        <button className={'q' + (flagOn('mtf_eligible', true) ? ' on' : '')} onClick={() => toggleFlag('mtf_eligible', true)}>MTF-eligible</button>
+        <button className={'q' + (flagOn('quality_flag', true) ? ' on' : '')} onClick={() => toggleFlag('quality_flag', true)}>Quality</button>
+        <button className={'q' + (flagOn('n500', true) ? ' on' : '')} onClick={() => toggleFlag('n500', true)}>Nifty 500</button>
       </div>
 
-      <div class="chips">
+      <div className="chips">
         {filters.map((f, i) => (
-          <span class="chip" key={i}>
+          <span className="chip" key={i}>
             {f.kind === 'flag' ? `${label(f.field)} ${f.on ? '✓' : '✗'}`
               : f.kind === 'text' ? `sector: ${f.vals.join(', ')}`
               : `${label(f.field)} ${op2sym(f.op)} ${f.a}${f.op === 'between' ? '–' + (f.b ?? '') : ''}`}
-            <button class="chip-x" aria-label="remove" onClick={() => remove(i)}>×</button>
+            <button className="chip-x" aria-label="remove" onClick={() => remove(i)}>×</button>
           </span>
         ))}
-        {!filters.length && <span class="chip-empty">no filters — whole universe</span>}
+        {!filters.length && <span className="chip-empty">no filters — whole universe</span>}
       </div>
     </section>
   );
